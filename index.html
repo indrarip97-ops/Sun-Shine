@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun Shine</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <video id="rickrollVideo" autoplay muted playsinline loop>
+    <source src="rickroll.mp4" type="video/mp4" />
+    Your browser does not support HTML5 video.
+  </video>
+  <div id="brandBadge">
+    <img src="logo.svg" alt="Sun Shine logo" />
+    <span>Sun Shine</span>
+  </div>
+  <div id="clickOverlay">Click anywhere to hear it loud</div>
+  <script>
+    const video = document.getElementById('rickrollVideo');
+    const overlay = document.getElementById('clickOverlay');
+
+    function startVideo() {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          overlay.classList.add('visible');
+        });
+      }
+    }
+
+    window.addEventListener('load', startVideo);
+
+    document.body.addEventListener('click', () => {
+      video.muted = false;
+      video.volume = 1;
+      video.play();
+      overlay.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
